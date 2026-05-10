@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* ChatGPT Dark Mode Palette */
+  --color-brand-emerald: #10a37f;
+  --color-surface-dark: #171717;
+  --color-surface-black: #000000;
+  --color-border-dark: #2f2f2f;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-[#171717] font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-[#e5e5e5] rounded-full;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#d4d4d4];
+  }
+  
+  /* Sidebar scrollbar specifically for light background */
+  .custom-scrollbar-light::-webkit-scrollbar-thumb {
+    @apply bg-black/10 rounded-full;
+  }
+  .custom-scrollbar-light::-webkit-scrollbar-thumb:hover {
+    @apply bg-black/20;
+  }
+}
